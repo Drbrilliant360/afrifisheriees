@@ -1,5 +1,4 @@
 import React, { useState, useRef } from "react";
-import { createRoot } from "react-dom/client";
 import { Paged, Recovery } from "./ux";
 import { Toaster, toast } from "sonner";
 import {
@@ -27,8 +26,6 @@ import {
   Wallet,
   Activity,
 } from "./icons";
-import "@fontsource-variable/inter";
-import "./style.css";
 
 const nav = {
   Dashboard: LayoutDashboard,
@@ -149,7 +146,7 @@ function currentPage() {
     "Dashboard"
   );
 }
-function App() {
+export default function App() {
   const [db, set] = useState(
     () => JSON.parse(localStorage.farmDB || "null") || seed,
   );
@@ -485,14 +482,18 @@ function App() {
         }}
         className={menu ? "visibleMenu" : ""}
       >
-        <div className="brand">
+        <a
+          href="#home"
+          aria-label="Afrifishery – return to farm homepage"
+          className="brand"
+        >
           <svg width="37" viewBox="0 0 40 40" fill="#023e8a">
             <path d="M1 9 11 15 Q26 0 39 19 Q24 12 12 24 L1 31 5 20Z" />
             <path fill="#00b4d8" d="M11 27 Q24 15 39 22 Q26 39 11 27" />
             <circle cx="29" cy="13" r="2" fill="white" />
           </svg>
           Afrifishery
-        </div>
+        </a>
         {Object.entries(nav).map(([x, Icon], i) => (
           <React.Fragment key={x}>
             {[0, 5, 8].includes(i) && (
@@ -1171,8 +1172,3 @@ function App() {
     </>
   );
 }
-createRoot(document.getElementById("root")).render(
-  <Recovery label="your farm">
-    <App />
-  </Recovery>,
-);

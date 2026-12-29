@@ -19,3 +19,14 @@ Settings → Delete local profile removes the farmDB entry for this browser orig
 Interface icons use Hugeicons React with the free core set. The custom fish brand mark remains inline SVG. The [Coolors ocean palette](https://coolors.co/palette/03045e-023e8a-0077b6-0096c7-00b4d8-48cae4-90e0ef-ade8f4-caf0f8) guides the blues and cyan accents, with darker shades for contrast.
 
 Browser Back and Forward follow section changes. Harvest, mortality, expense, sale and replacement sensor submissions include a review step. Current writes are synchronous and local. Future server-backed transactions will need server-side duplicate protection.
+
+## Farm landing page
+
+The root URL opens Kalinga Fresh Fish Farm. Use #dashboard for the existing Afrifishery workspace. The farm logo, telephone number, service descriptions and photos are sourced from [Kalinga’s Instagram](https://www.instagram.com/kalinga_fresh_fish_farm/). Local WebP copies avoid relying on expiring Instagram links.
+
+- [Services and logo](https://www.instagram.com/p/DdjFZeLMqnB/)
+- [Visit, pond water, pump and ponds](https://www.instagram.com/p/DcYz9zOjIGv/)
+- [Tilapia](https://www.instagram.com/p/DalD386AnY-/)
+- [Pond work](https://www.instagram.com/p/DXZcBY7DCRW/)
+
+The call links use the phone number on the profile logo. Confirm current contact details and permission to publish the farm images before a public launch.

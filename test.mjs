@@ -7,7 +7,7 @@ const b = await chromium.launch({
 const p = await b.newPage({ viewport: { width: 1366, height: 930 } });
 p.setDefaultTimeout(3000);
 p.on("pageerror", console.error);
-await p.goto("http://localhost:5173");
+await p.goto("http://localhost:5173/#dashboard");
 await p.waitForSelector("h1");
 await p.waitForTimeout(500);
 await p.screenshot({ path: "/tmp/desk.png" });

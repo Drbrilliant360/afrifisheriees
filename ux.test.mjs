@@ -8,7 +8,7 @@ async function test(engine, executablePath) {
     const errors = [];
     p.on("pageerror", (e) => errors.push(e.message));
     p.setDefaultTimeout(5000);
-    await p.goto(url);
+    await p.goto(url + "#dashboard");
     await p.waitForSelector(".recharts-surface");
     const click = (name) =>
       p.getByRole("button", { name, exact: true }).first().click();
