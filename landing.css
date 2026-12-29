@@ -867,3 +867,44 @@
     filter: none;
   }
 }
+.scene {
+  overflow: hidden;
+}
+.scene-inner,
+.scene img {
+  height: 100%;
+  width: 100%;
+}
+.scene-inner {
+  position: relative;
+}
+.scene img {
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  opacity: 0;
+}
+.scene img[aria-hidden="false"] {
+  opacity: 1;
+  z-index: 1;
+}
+.photo0 {
+  object-position: center 38%;
+}
+.counter b {
+  transition: width 440ms ease-out;
+}
+@media (max-width: 760px) {
+  .photo0 {
+    object-position: 45% 33%;
+  }
+  .counter span:first-child {
+    width: clamp(58px, 19vw, 106px);
+  }
+  .controls {
+    gap: 8px;
+  }
+  .counter {
+    gap: 7px;
+  }
+}

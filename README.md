@@ -36,3 +36,5 @@ Run `node mobile.test.mjs` with the same server and browser environment variable
 ## Button feedback
 
 The React hook in `motion.js` uses Anime.js scopes to animate arrow movement, feature selections, task updates and button releases. The scopes restore inline styles when animations end or the page changes. The hook skips keyboard activation and respects changes to the reduced-motion preference. See the [Anime.js React guide](https://animejs.com/documentation/getting-started/using-with-react/).
+
+The homepage uses Anime.js for one-time scroll reveals and a slow photo zoom. The gallery advances every 7.5 seconds while visible. Manual navigation pauses autoplay. Reduced motion disables automatic movement. Run `node landing-motion.test.mjs` with the same browser and server variables to check these controls and transitions.

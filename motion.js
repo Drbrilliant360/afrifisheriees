@@ -46,7 +46,7 @@ export function useButtonMotion(route) {
       )
         return;
       const icon = button.querySelector("svg");
-      if (!icon) return;
+      if (!icon || button.matches(".playback")) return;
       const entering = event.type === "pointerover";
       if (!entering) {
         if (!running.has(icon)) return;
@@ -62,7 +62,9 @@ export function useButtonMotion(route) {
         return;
       }
       const down = button.matches(".outlined");
-      const left = button.matches(".controls button:first-of-type");
+      const left = button.matches(
+        ".controls button[aria-label='Previous farm photo']",
+      );
       const up = button.matches(".dashboard");
       const lift = button.matches(".primary, .services a");
       play(

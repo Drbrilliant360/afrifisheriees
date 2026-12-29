@@ -42,7 +42,7 @@ for (const [engine, executablePath] of [
           });
           await page.waitForTimeout(60);
         }
-        await page.waitForSelector(".photo1");
+        await page.waitForSelector('.photo1[aria-hidden="false"]');
         await session.detach();
         await page.locator(".photo1").evaluate((image) => image.decode());
         // Let the browser finish the swipe gesture before starting a separate tap.

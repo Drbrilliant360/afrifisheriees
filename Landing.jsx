@@ -2,6 +2,8 @@ import React, { useState, useEffect } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   WavesIcon,
+  PlayIcon,
+  PauseIcon,
   CallIcon,
   ArrowUpRight01Icon,
   ArrowDown02Icon,
@@ -15,6 +17,7 @@ import {
   Cancel01Icon,
 } from "@hugeicons/core-free-icons";
 import "./landing.css";
+import { useLandingMotion } from "./useLandingMotion";
 const phone = "tel:+255672411558";
 const photos = [
   [
@@ -79,8 +82,10 @@ function Logo() {
   );
 }
 export default function Landing() {
-  const [photo, slide] = useState(0),
-    [menu, toggle] = useState(false),
+  const { root, photo, slide, paused, reduced, setPaused } = useLandingMotion(
+    photos.length,
+  );
+  const [menu, toggle] = useState(false),
     [product, choose] = useState(0);
   const [active, select] = useState(location.hash.slice(1) || "home");
   useEffect(() => {
@@ -109,11 +114,7 @@ export default function Landing() {
     if (!origin || e.changedTouches.length !== 1) return;
     const dx = e.changedTouches[0].clientX - origin.clientX;
     const dy = e.changedTouches[0].clientY - origin.clientY;
-    if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.5))
-      slide(
-        (current) =>
-          (current + (dx < 0 ? 1 : -1) + photos.length) % photos.length,
-      );
+    if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.5)) slide(dx < 0 ? 1 : -1);
   }
   useEffect(() => {
     if (!menu) return;
@@ -129,7 +130,7 @@ export default function Landing() {
   }, [menu]);
   const item = products[product];
   return (
-    <div className="landing" id="home">
+    <div ref={root} className="landing" id="home">
       <div className="farm-bar wrap" role="banner">
         <div onClick={() => toggle(false)}>
           <Logo />
@@ -170,12 +171,20 @@ export default function Landing() {
           }}
           onTouchEnd={swipe}
         >
-          <img
-            className={"scene photo" + photo}
-            src={"/farm/" + photos[photo][0] + ".webp"}
-            alt={photos[photo][1]}
-            fetchPriority="high"
-          />
+          <div className="scene">
+            <div className="scene-inner">
+              {photos.map(([file, alt], i) => (
+                <img
+                  key={file}
+                  className={"photo" + i}
+                  src={"/farm/" + file + ".webp"}
+                  alt={alt}
+                  aria-hidden={i !== photo}
+                  fetchPriority={i === 0 ? "high" : "low"}
+                />
+              ))}
+            </div>
+          </div>
           <div className="wrap hero-inner">
             <div className="kicker">
               <Icon i={WavesIcon} size={18} /> Farm management software
@@ -222,6 +231,7 @@ export default function Landing() {
                     d="M0 30 9 25 17 28 27 18 36 22 45 16 53 20 63 10 72 15 82 7 90 12 99 5"
                     fill="none"
                     stroke="#088575"
+                    strokeDasharray="150"
                     strokeWidth="2.3"
                     strokeLinejoin="round"
                   />
@@ -230,18 +240,30 @@ export default function Landing() {
               </div>
             </a>
             <div className="controls">
-              <div className="counter" aria-live="polite">
+              <div
+                className="counter"
+                aria-live={paused || reduced ? "polite" : "off"}
+              >
                 0{photo + 1}
                 <span>
                   <b style={{ width: ((photo + 1) * 100) / 3 + "%" }} />
                 </span>
                 03<span className="sr-only">{photos[photo][1]}</span>
               </div>
+              {!reduced && (
+                <button
+                  className="playback"
+                  aria-label={paused ? "Play slideshow" : "Pause slideshow"}
+                  onClick={() => setPaused(!paused)}
+                >
+                  <Icon i={paused ? PlayIcon : PauseIcon} size={18} />
+                </button>
+              )}
               {[-1, 1].map((n) => (
                 <button
                   key={n}
                   aria-label={n < 0 ? "Previous farm photo" : "Next farm photo"}
-                  onClick={() => slide((photo + n + 3) % 3)}
+                  onClick={() => slide(n)}
                 >
                   <Icon i={n < 0 ? ArrowLeft02Icon : ArrowRight02Icon} />
                 </button>
