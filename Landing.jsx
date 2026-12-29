@@ -2,7 +2,6 @@ import React, { useState, useEffect } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   Location01Icon,
-  InstagramIcon,
   CallIcon,
   ArrowUpRight01Icon,
   ArrowDown02Icon,
@@ -16,14 +15,13 @@ import {
   Cancel01Icon,
 } from "@hugeicons/core-free-icons";
 import "./landing.css";
-const insta = "https://www.instagram.com/kalinga_fresh_fish_farm/";
 const phone = "tel:+255672411558";
 const photos = [
   [
     "feeding",
-    "A member of the Kalinga team tending a net enclosure at the pond",
+    "A member of the Afrifishery team tending a net enclosure at the pond",
   ],
-  ["ponds", "Kalinga’s outdoor fish ponds in Iringa"],
+  ["ponds", "Afrifishery’s outdoor fish ponds in Iringa"],
   ["visit", "Farm hosts and visitors by the ponds"],
 ];
 const products = [
@@ -70,9 +68,9 @@ function Icon({ i, size = 20 }) {
 function Logo() {
   return (
     <a className="farm-logo" href="#home">
-      <img src="/farm/mark.webp" alt="" width="54" height="49" />
+      <img src="/afrifishery.svg" alt="" width="48" height="48" />
       <span>
-        Kalinga<small>Fresh Fish Farm</small>
+        Afrifishery<small>Fresh Fish Farm</small>
       </span>
     </a>
   );
@@ -83,7 +81,7 @@ export default function Landing() {
     [product, choose] = useState(0);
   const [active, select] = useState(location.hash.slice(1) || "home");
   useEffect(() => {
-    document.title = "Kalinga Fresh Fish Farm · Iringa, Tanzania";
+    document.title = "Afrifishery · Iringa, Tanzania";
     const update = () => {
       select(location.hash.slice(1) || "home");
       toggle(false);
@@ -234,18 +232,12 @@ export default function Landing() {
             <div className="kicker">Our farm</div>
             <h2>Rooted in Iringa</h2>
             <p>
-              At Kalinga Fresh Fish Farm, we grow fish for local tables and
-              raise fingerlings for other farmers. Our work starts at the pond,
-              from setting up water systems to tending young fish in net
-              enclosures.
+              At Afrifishery, we grow fish for local tables and raise
+              fingerlings for other farmers. Our work starts at the pond, from
+              setting up water systems to tending young fish in net enclosures.
             </p>
-            <p>
-              See our latest harvests, pond projects and farm visits on
-              Instagram.
-            </p>
-            <a className="social" href={insta}>
-              <Icon i={InstagramIcon} /> @kalinga_fresh_fish_farm{" "}
-              <Icon i={ArrowUpRight01Icon} />
+            <a className="social" href="#products">
+              Explore our services <Icon i={ArrowUpRight01Icon} />
             </a>
           </div>
         </section>
@@ -291,16 +283,13 @@ export default function Landing() {
         <div className="wrap">
           <div>
             <h2>Contact the farm</h2>
-            <p>Kalinga Fresh Fish Farm · Iringa, Tanzania</p>
+            <p>Afrifishery · Iringa, Tanzania</p>
           </div>
           <a href={phone}>
             <Icon i={CallIcon} />
             +255 672 411 558
           </a>
-          <a href={insta}>
-            <Icon i={InstagramIcon} />
-            Instagram
-          </a>
+
           <a href="#home">Back to top ↑</a>
         </div>
       </footer>

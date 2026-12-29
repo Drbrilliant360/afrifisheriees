@@ -51,16 +51,7 @@
   gap: 9px;
 }
 .farm-logo img {
-  clip-path: polygon(
-    25% 0,
-    88% 0,
-    88% 72%,
-    100% 80%,
-    100% 100%,
-    0 100%,
-    0 76%,
-    21% 70%
-  );
+  height: auto;
 }
 .farm-logo small {
   display: block;
@@ -624,5 +615,17 @@
   }
   .dashboard {
     padding-inline: 8px;
+  }
+}
+
+@media (max-width: 370px) {
+  .farm-logo {
+    font-size: 18px;
+  }
+  .dashboard {
+    padding-inline: 5px;
+  }
+  .farm-menu {
+    margin-right: -10px;
   }
 }

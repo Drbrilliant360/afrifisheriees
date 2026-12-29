@@ -47,7 +47,7 @@ const today = date();
 const fmt = (n) => n.toLocaleString("en-US");
 const pondName = (i) => "Pond 0" + (i + 1);
 const seed = {
-  farm: "Kalinga Fresh Fish Farm",
+  farm: "Afrifishery",
   location: "Iringa, Tanzania",
   name: "Amina Hassan",
   role: "Farm manager",
@@ -147,9 +147,14 @@ function currentPage() {
   );
 }
 export default function App() {
-  const [db, set] = useState(
-    () => JSON.parse(localStorage.farmDB || "null") || seed,
-  );
+  const [db, set] = useState(() => {
+    const saved = JSON.parse(localStorage.farmDB || "null");
+    if (!saved) return seed;
+    // Only migrate the previous demo name. Preserve user-defined farm names.
+    if (/^Kalinga(?: Fresh Fish Farm)?$/i.test(saved.farm?.trim()))
+      saved.farm = seed.farm;
+    return saved;
+  });
   const { ponds, tasks, records, market } = db;
   const [page, go] = useState(currentPage),
     [menu, toggle] = useState(false),
@@ -494,11 +499,7 @@ export default function App() {
           aria-label="Afrifishery – return to farm homepage"
           className="brand"
         >
-          <svg width="37" viewBox="0 0 40 40" fill="#023e8a">
-            <path d="M1 9 11 15 Q26 0 39 19 Q24 12 12 24 L1 31 5 20Z" />
-            <path fill="#00b4d8" d="M11 27 Q24 15 39 22 Q26 39 11 27" />
-            <circle cx="29" cy="13" r="2" fill="white" />
-          </svg>
+          <img src="/afrifishery.svg" width="37" height="37" alt="" />
           Afrifishery
         </a>
         {Object.entries(nav).map(([x, Icon], i) => (

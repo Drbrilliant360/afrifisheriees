@@ -4,7 +4,7 @@ Responsive farm management prototype built with React, Vite, Tailwind CSS, Recha
 
 Run with Node 22.12+ using `npm ci` and `npm run dev`. Build with `npm run build`. With the dev server on port 5173 and Chromium at /usr/bin/chromium, run `node test.mjs` for the browser smoke test.
 
-Kalinga is an illustrative six-pond demo. Data stays in localStorage under farmDB. Clearing that key resets all edits. Use fictional information only. There is no authentication, server, shared marketplace, SMS delivery or physical sensor integration. SamakiSense IDs are local assignments. Chart history, sparklines, weather and initial measurements are examples. Manual readings update pond values and oxygen alerts. Thresholds are demonstration values, not husbandry advice.
+Afrifishery includes an illustrative six-pond demo. Data stays in localStorage under farmDB. Clearing that key resets all edits. Use fictional information only. There is no authentication, server, shared marketplace, SMS delivery or physical sensor integration. SamakiSense IDs are local assignments. Chart history, sparklines, weather and initial measurements are examples. Manual readings update pond values and oxygen alerts. Thresholds are demonstration values, not husbandry advice.
 
 ## UX checks
 
@@ -22,7 +22,7 @@ Browser Back and Forward follow section changes. Harvest, mortality, expense, sa
 
 ## Farm landing page
 
-The root URL opens Kalinga Fresh Fish Farm. Use #dashboard for the existing Afrifishery workspace. The farm logo, telephone number, service descriptions and photos are sourced from [Kalinga’s Instagram](https://www.instagram.com/kalinga_fresh_fish_farm/). Local WebP copies avoid relying on expiring Instagram links.
+The root URL opens Afrifishery. Use #dashboard for the existing Afrifishery workspace. The original farm posts supplied the service descriptions and photos. Local WebP copies avoid relying on expiring Instagram links.
 
 - [Services and logo](https://www.instagram.com/p/DdjFZeLMqnB/)
 - [Visit, pond water, pump and ponds](https://www.instagram.com/p/DcYz9zOjIGv/)
