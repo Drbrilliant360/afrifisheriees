@@ -629,3 +629,215 @@
     margin-right: -10px;
   }
 }
+.landing .farm-logo {
+  font:
+    750 clamp(20px, 2vw, 31px) "Inter Variable",
+    sans-serif;
+  letter-spacing: -0.055em;
+}
+.landing .farm-logo img {
+  width: 1.6em;
+}
+.landing h1 {
+  font-size: clamp(48px, 5.7vw, 94px);
+}
+.landing .services {
+  grid-template-columns: repeat(3, 1fr);
+}
+.services a:last-child {
+  justify-content: flex-end;
+}
+.services a:hover b {
+  color: var(--sea);
+}
+.reading {
+  position: absolute;
+  right: 0;
+  bottom: 128px;
+  border: 1px solid #ffffffbf;
+  background: #fffffff5;
+  border-radius: 16px;
+  padding: 17px 20px;
+  width: 252px;
+  color: var(--ink);
+  box-shadow: 0 12px 36px #0528353d;
+}
+.reading > span,
+.reading-row,
+#farm li a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 650;
+}
+.reading > span svg {
+  color: var(--sea);
+}
+.reading > span b {
+  font-size: 11px;
+  color: #076453;
+  background: #ddf6ed;
+  padding: 4px 8px;
+  border-radius: 20px;
+  margin-left: auto;
+}
+.reading > div:first-of-type {
+  margin-top: 14px;
+  color: #506378;
+  font-size: 13px;
+}
+.reading-row {
+  justify-content: space-between;
+  font-size: 28px;
+  letter-spacing: -1px;
+}
+.reading-row em {
+  color: #526b76;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.reading-row svg {
+  width: 99px;
+}
+.landing #products {
+  border-top: 0;
+}
+#products .options {
+  gap: 10px;
+}
+#products .block-pair {
+  grid-template-columns: 0.82fr 1.18fr;
+  gap: 5%;
+}
+#products .dashboard-shot {
+  aspect-ratio: 1440/940;
+  box-shadow: 0 12px 42px #15334b1c;
+  border: 1px solid #dbe5eb;
+}
+#farm {
+  border-top: 1px solid #dae6eb;
+}
+#farm ol {
+  counter-reset: steps;
+}
+#farm li {
+  padding-left: 48px;
+  position: relative;
+  counter-increment: steps;
+}
+#farm li:before {
+  content: counter(steps);
+  color: var(--sea);
+  background: #e1f6f0;
+  position: absolute;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 650;
+}
+#farm li a {
+  font-size: 17px;
+  color: var(--sea);
+}
+#farm li p {
+  font-size: 15px;
+}
+@media (max-width: 1050px) {
+  .landing .services {
+    gap: 8px;
+  }
+  .landing .services a {
+    gap: 9px;
+    padding: 0 8px;
+    justify-content: center;
+  }
+  .landing .services p {
+    font-size: 12px;
+  }
+  .reading {
+    bottom: 108px;
+    width: 225px;
+    padding: 14px;
+  }
+  .reading-row svg {
+    width: 80px;
+  }
+}
+@media (max-width: 760px) {
+  .landing h1 {
+    font-size: clamp(33px, 9.4vw, 62px);
+  }
+  .landing .hero .kicker {
+    letter-spacing: 1.5px;
+  }
+  .actions {
+    grid-template-columns: 1fr 1.15fr;
+  }
+  .landing .services,
+  #products .block-pair,
+  #products .options {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .landing .services a {
+    justify-content: start;
+    padding: 14px 4px;
+    gap: 16px;
+    border: 0;
+    border-bottom: 1px solid #dce6eb;
+  }
+  .landing .services svg {
+    display: block;
+    width: 30px;
+    height: 30px;
+  }
+  .landing .services a:after {
+    content: "↗";
+    font-size: 19px;
+    color: var(--sea);
+    margin-left: auto;
+  }
+  #products .options button {
+    justify-content: start;
+    padding: 12px 16px;
+  }
+  #products .block-pair {
+    gap: 24px;
+  }
+  .reading {
+    right: 0;
+    top: 19px;
+    bottom: auto;
+    width: auto;
+    padding: 8px 12px;
+    border-radius: 10px;
+  }
+  .reading > span {
+    font-size: 12px;
+  }
+  .reading > span b {
+    font-size: 10px;
+    background: none;
+    padding: 0;
+  }
+  .reading > div:first-of-type {
+    margin-top: 4px;
+    font-size: 11px;
+  }
+  .reading-row {
+    font-size: 19px;
+  }
+  .reading-row em {
+    font-size: 11px;
+  }
+  .reading-row svg {
+    width: 59px;
+  }
+  .landing .farm-logo {
+    font-size: clamp(17px, 5.3vw, 24px);
+  }
+}

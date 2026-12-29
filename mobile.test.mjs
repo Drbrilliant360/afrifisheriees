@@ -22,6 +22,7 @@ for (const [engine, executablePath] of [
       [430, 932],
       [844, 390],
     ]) {
+      await page.goto("about:blank");
       await page.setViewportSize({ width, height });
       await page.goto(url);
       await page.waitForSelector(".hero");
@@ -44,7 +45,10 @@ for (const [engine, executablePath] of [
       await tap(".farm-menu");
       await tap('#farm-nav a[href="#products"]');
       await tap(".options button:nth-child(3)");
-      assert.equal(await page.innerText("h3"), "Consultation");
+      assert.equal(
+        await page.locator("#products .farm-btn").getAttribute("href"),
+        "#marketplace",
+      );
       await fits();
       assert(
         await page.evaluate(

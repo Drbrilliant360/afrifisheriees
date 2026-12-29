@@ -20,7 +20,7 @@ Interface icons use Hugeicons React with the free core set. The custom fish bran
 
 Browser Back and Forward follow section changes. Harvest, mortality, expense, sale and replacement sensor submissions include a review step. Current writes are synchronous and local. Future server-backed transactions will need server-side duplicate protection.
 
-## Farm landing page
+## Smart aquaculture landing page
 
 The root URL opens Afrifishery. Use #dashboard for the existing Afrifishery workspace. The original farm posts supplied the service descriptions and photos. Local WebP copies avoid relying on expiring Instagram links.
 

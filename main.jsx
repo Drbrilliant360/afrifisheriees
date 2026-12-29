@@ -467,7 +467,7 @@ export default function App() {
   const weight = ponds.reduce((s, p) => s + p.weight * p.count, 0) / 1000;
   return (
     <>
-      <Toaster richColors position="top-center" />
+      <Toaster richColors position="bottom-center" />
       {menu && (
         <button
           aria-label="Close menu"

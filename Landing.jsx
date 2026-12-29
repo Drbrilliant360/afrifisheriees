@@ -1,15 +1,15 @@
 import React, { useState, useEffect } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
-  Location01Icon,
+  WavesIcon,
   CallIcon,
   ArrowUpRight01Icon,
   ArrowDown02Icon,
   ArrowLeft02Icon,
   ArrowRight02Icon,
-  FishIcon,
-  FishSymbolIcon,
-  UserGroupIcon,
+  DashboardSquare01Icon,
+  Store01Icon,
+  DropletIcon,
   Activity01Icon,
   Menu01Icon,
   Cancel01Icon,
@@ -26,38 +26,43 @@ const photos = [
 ];
 const products = [
   [
-    FishIcon,
-    "Fresh fish",
-    "Tilapia & catfish",
-    "tilapia",
-    "Order fresh tilapia and catfish for your kitchen, restaurant or shop. Call for available sizes and wholesale or retail prices.",
-  ],
-  [
-    FishSymbolIcon,
-    "Fingerlings",
-    "For pond stocking",
-    "water",
-    "Starting a new pond or restocking an existing one? Ask about tilapia and catfish fingerlings, quantities and collection dates.",
-  ],
-  [
-    UserGroupIcon,
-    "Consultation",
-    "Pond setup & advice",
-    "visit",
-    "Discuss pond construction, stocking and daily feeding with our team. Tell us about your site and the fish you plan to raise.",
+    DashboardSquare01Icon,
+    "Farm management",
+    "Stock, feeding & finances",
+    "Plan the day across every pond",
+    "Check fish counts and estimated biomass, schedule daily tasks and record feed, harvests and expenses. Each entry updates the farm overview in this browser.",
+    "dashboard",
+    "Open dashboard",
+    "/dashboard.webp",
+    "Afrifishery dashboard showing sample pond readings, fish counts and daily tasks",
   ],
   [
     Activity01Icon,
-    "Farm technology",
-    "Biosensors & equipment",
-    "pump",
-    "Explore water management equipment and ask how biosensors can help you monitor oxygen, pH and temperature in your ponds.",
+    "Biosensors",
+    "Water quality & alerts",
+    "Check water conditions with SamakiSense",
+    "Assign a biosensor to a pond and explore simulated oxygen, temperature and pH readings. Set a low-oxygen threshold for each pond or enter readings from a handheld meter.",
+    "biosensors",
+    "Explore biosensors",
+    "/farm/water.webp",
+    "Water flowing into a fish pond",
+  ],
+  [
+    Store01Icon,
+    "Marketplace",
+    "Fish, feed & supplies",
+    "See what’s available and at what price",
+    "Browse sample listings for tilapia and feed, compare prices by unit or list your own harvest. In this demo, listings stay on your device.",
+    "marketplace",
+    "Browse marketplace",
+    "/farm/tilapia.webp",
+    "Freshly harvested tilapia",
   ],
 ];
 const links = [
   ["home", "Home"],
-  ["farm", "Our farm"],
-  ["products", "Products & services"],
+  ["products", "Platform"],
+  ["farm", "How it works"],
   ["contact", "Contact"],
 ];
 function Icon({ i, size = 20 }) {
@@ -69,9 +74,7 @@ function Logo() {
   return (
     <a className="farm-logo" href="#home">
       <img src="/afrifishery.svg" alt="" width="48" height="48" />
-      <span>
-        Afrifishery<small>Fresh Fish Farm</small>
-      </span>
+      <span>Afrifishery</span>
     </a>
   );
 }
@@ -81,7 +84,7 @@ export default function Landing() {
     [product, choose] = useState(0);
   const [active, select] = useState(location.hash.slice(1) || "home");
   useEffect(() => {
-    document.title = "Afrifishery · Iringa, Tanzania";
+    document.title = "Afrifishery · Smart Aquaculture Platform";
     const update = () => {
       select(location.hash.slice(1) || "home");
       toggle(false);
@@ -144,7 +147,7 @@ export default function Landing() {
           ))}
         </nav>
         <a className="farm-btn dashboard" href="#dashboard">
-          Farm dashboard <Icon i={ArrowUpRight01Icon} size={18} />
+          Open dashboard <Icon i={ArrowUpRight01Icon} size={18} />
         </a>
         <button
           className="farm-menu"
@@ -175,26 +178,57 @@ export default function Landing() {
           />
           <div className="wrap hero-inner">
             <div className="kicker">
-              <Icon i={Location01Icon} size={18} /> Iringa, Tanzania
+              <Icon i={WavesIcon} size={18} /> Farm management software
             </div>
             <h1>
-              Fresh fish,
+              Smart aquaculture
               <br />
-              <i>raised with care.</i>
+              <i>for Africa.</i>
             </h1>
             <p>
-              We raise tilapia and catfish in the Iringa highlands and help
-              fellow farmers stock and manage their ponds.
+              Manage your ponds, monitor water quality with biosensors and find
+              fish and supplies in the Afrifishery marketplace.
             </p>
             <div className="actions">
-              <a href="#products" className="farm-btn mint">
-                Explore products <Icon i={ArrowDown02Icon} />
+              <a href="#dashboard" className="farm-btn mint">
+                Try the demo <Icon i={ArrowRight02Icon} />
               </a>
-              <a href={phone} className="farm-btn outlined">
-                <Icon i={CallIcon} size={18} />
-                Call the farm
+              <a href="#products" className="farm-btn outlined">
+                Explore platform <Icon i={ArrowDown02Icon} size={18} />
               </a>
             </div>
+            <a className="reading" href="#water-quality">
+              <span>
+                <Icon i={DropletIcon} size={18} />
+                Pond 01 <b>Sample data</b>
+              </span>
+              <div>Dissolved oxygen</div>
+              <div className="reading-row">
+                <span>
+                  6.9 <em>mg/L</em>
+                </span>
+                <svg viewBox="0 0 102 40" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="oxygen" x2="0" y2="1">
+                      <stop stopColor="#14b8a6" stopOpacity=".35" />
+                      <stop offset="1" stopColor="#14b8a6" stopOpacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M0 30 9 25 17 28 27 18 36 22 45 16 53 20 63 10 72 15 82 7 90 12 99 5V40H0Z"
+                    fill="url(#oxygen)"
+                  />
+                  <path
+                    d="M0 30 9 25 17 28 27 18 36 22 45 16 53 20 63 10 72 15 82 7 90 12 99 5"
+                    fill="none"
+                    stroke="#088575"
+                    strokeWidth="2.3"
+                    strokeLinejoin="round"
+                  />
+                  <circle cx="99" cy="5" r="3" fill="#088575" />
+                </svg>
+              </div>
+            </a>
             <div className="controls">
               <div className="counter" aria-live="polite">
                 0{photo + 1}
@@ -226,70 +260,93 @@ export default function Landing() {
             </a>
           ))}
         </div>
-        <section id="farm" className="block-pair wrap">
-          <img loading="lazy" alt={photos[1][1]} src="/farm/ponds.webp" />
-          <div>
-            <div className="kicker">Our farm</div>
-            <h2>Rooted in Iringa</h2>
-            <p>
-              At Afrifishery, we grow fish for local tables and raise
-              fingerlings for other farmers. Our work starts at the pond, from
-              setting up water systems to tending young fish in net enclosures.
-            </p>
-            <a className="social" href="#products">
-              Explore our services <Icon i={ArrowUpRight01Icon} />
-            </a>
-          </div>
-        </section>
-        <section id="products" className="wrap">
-          <div className="kicker">What we offer</div>
-          <h2>Products & services</h2>
+
+        <section className="wrap" id="products">
+          <div className="kicker">Explore Afrifishery</div>
+          <h2>One platform for your farm</h2>
           <div className="options">
             {products.map(([icon, title], i) => (
               <button
                 key={title}
-                aria-pressed={i === product}
+                aria-pressed={product === i}
                 onClick={() => choose(i)}
               >
+                <Icon i={icon} />
                 {title}
               </button>
             ))}
           </div>
           <div className="block-pair" aria-live="polite">
             <div>
-              <h3>{item[1]}</h3>
+              <h3>{item[3]}</h3>
               <p>{item[4]}</p>
-              <a href={phone} className="farm-btn">
-                <Icon i={CallIcon} />
-                Enquire by phone
+              <a className="farm-btn" href={"#" + item[5]}>
+                {item[6]}
+                <Icon i={ArrowRight02Icon} />
               </a>
             </div>
-            <img
-              src={"/farm/" + item[3] + ".webp"}
-              alt={
+            <a href={"#" + item[5]}>
+              <img
+                className={product === 0 ? "dashboard-shot" : ""}
+                src={item[7]}
+                alt={item[8]}
+                loading="lazy"
+              />
+            </a>
+          </div>
+        </section>
+        <section id="farm" className="wrap block-pair">
+          <img
+            src="/farm/ponds.webp"
+            loading="lazy"
+            alt="A group of fish ponds in Iringa, Tanzania"
+          />
+          <div>
+            <div className="kicker">How it works</div>
+            <h2>From stocking to harvest</h2>
+            <ol>
+              {[
                 [
-                  "A freshly caught tilapia",
-                  "Water entering a pond",
-                  "Visitors at the farm",
-                  "A water pump beside the pond",
-                ][product]
-              }
-              loading="lazy"
-            />
+                  "ponds",
+                  "Set up your ponds",
+                  "Add a pond, species, fish count and average weight.",
+                ],
+                [
+                  "water-quality",
+                  "Check the water",
+                  "Review pond readings and investigate oxygen alerts before feeding.",
+                ],
+                [
+                  "farm-records",
+                  "Record the harvest",
+                  "Update stock, log sales and prepare a marketplace listing.",
+                ],
+              ].map(([page, title, text]) => (
+                <li key={page}>
+                  <a href={"#" + page}>
+                    {title}
+                    <Icon i={ArrowRight02Icon} size={16} />
+                  </a>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
       </main>
       <footer id="contact">
         <div className="wrap">
           <div>
-            <h2>Contact the farm</h2>
-            <p>Afrifishery · Iringa, Tanzania</p>
+            <h2>Talk to Afrifishery</h2>
+            <p>Smart aquaculture · Iringa, Tanzania</p>
           </div>
           <a href={phone}>
             <Icon i={CallIcon} />
             +255 672 411 558
           </a>
-
+          <a href="#marketplace">
+            Marketplace <Icon i={ArrowUpRight01Icon} />
+          </a>
           <a href="#home">Back to top ↑</a>
         </div>
       </footer>
