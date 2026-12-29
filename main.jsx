@@ -26,7 +26,7 @@ import {
   Warehouse,
   Wallet,
   Activity,
-} from "lucide-react";
+} from "./icons";
 import "@fontsource-variable/inter";
 import "./style.css";
 
@@ -108,7 +108,7 @@ const types = {
   Sale: "TZS",
   "Water reading": "",
 };
-const colors = ["#2563eb", "#00a889", "#9256e7", "#ed9220"];
+const colors = ["#0077b6", "#00a889", "#9256e7", "#ed9220"];
 function Trend({ i }) {
   const points = [
     [6, 9, 8, 15, 14, 20, 19, 25, 22, 30, 33],
@@ -142,18 +142,88 @@ function Trend({ i }) {
   );
 }
 const Water = React.lazy(() => import("./Water"));
+const route = (name) => name.toLowerCase().replaceAll(" ", "-");
+function currentPage() {
+  return (
+    Object.keys(nav).find((x) => route(x) === location.hash.slice(1)) ||
+    "Dashboard"
+  );
+}
 function App() {
   const [db, set] = useState(
     () => JSON.parse(localStorage.farmDB || "null") || seed,
   );
   const { ponds, tasks, records, market } = db;
-  const [page, go] = useState("Dashboard"),
+  const [page, go] = useState(currentPage),
     [menu, toggle] = useState(false),
     [form, F] = useState(""),
     [kind, K] = useState("Feeding"),
     [selected, S] = useState(0);
   const dialog = useRef();
   const [error, fail] = useState("");
+  const [issues, setIssues] = useState({});
+  const [review, setReview] = useState("");
+  const feedback = useRef(null);
+  React.useEffect(() => {
+    const navigate = () => {
+      dialog.current?.close();
+      toggle(false);
+      go(currentPage());
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener("hashchange", navigate);
+    return () => window.removeEventListener("hashchange", navigate);
+  }, []);
+  React.useEffect(() => {
+    document.title = page + " · Afrifishery";
+  }, [page]);
+  React.useEffect(() => {
+    if (review || error) feedback.current?.focus();
+  }, [review, error]);
+  function validate(input) {
+    if (!input.name || !input.validity) return;
+    const v = input.validity;
+    const message = v.valid
+      ? ""
+      : v.badInput
+        ? "Enter a valid number."
+        : v.valueMissing
+          ? "This field is required."
+          : v.patternMismatch
+            ? input.name === "confirmation"
+              ? "Type DELETE in capital letters."
+              : "Enter text, not just spaces."
+            : v.stepMismatch
+              ? "Enter a whole number."
+              : input.validationMessage;
+    setIssues((old) => ({ ...old, [input.name]: message }));
+  }
+  function reject(name, message) {
+    setIssues((old) => ({ ...old, [name]: message }));
+    dialog.current.querySelector("form").elements.namedItem(name)?.focus();
+  }
+  function fieldError(name) {
+    return (
+      issues[name] && (
+        <span
+          id={"issue-" + encodeURIComponent(name)}
+          className="field-error"
+          role="alert"
+        >
+          {issues[name]}
+        </span>
+      )
+    );
+  }
+  function validityProps(name) {
+    return {
+      "aria-invalid": !!issues[name],
+      "aria-describedby": issues[name]
+        ? "issue-" + encodeURIComponent(name)
+        : undefined,
+    };
+  }
+
   React.useEffect(() => {
     if (!menu) return;
     document.querySelector("aside .active")?.focus();
@@ -172,6 +242,8 @@ function App() {
   const home = page === "Dashboard";
   const open = (title, index = 0, type = "Feeding") => {
     fail("");
+    setIssues({});
+    setReview("");
     S(index);
     K(type);
     F(title);
@@ -192,6 +264,7 @@ function App() {
     return true;
   };
   const visit = (x) => {
+    if (currentPage() !== x) history.pushState(null, "", "#" + route(x));
     go(x);
     toggle(false);
     window.scrollTo(0, 0);
@@ -220,13 +293,21 @@ function App() {
     ponds.map((p, j) => (i === j ? { ...p, ...patch } : p));
   function submit(e) {
     e.preventDefault();
+    if (!dialog.current.open) return;
+    if (!e.currentTarget.checkValidity()) {
+      e.currentTarget.querySelector(":invalid")?.focus();
+      return;
+    }
     if (form === "Delete local profile") {
       try {
         localStorage.removeItem("farmDB");
       } catch {
         return fail("Could not delete data. Check browser permissions.");
       }
-      location.reload();
+      dialog.current.close();
+      set(seed);
+      visit("Dashboard");
+      toast.success("Local profile deleted. Sample farm restored.");
       return;
     }
     const data = Object.fromEntries(
@@ -240,7 +321,13 @@ function App() {
         r = { ...data, type: kind, amount };
       let change = {};
       if (kind === "Harvest" || kind === "Mortality") {
-        if (amount > p.count) return fail("Quantity exceeds current stock");
+        if (amount > p.count)
+          return reject(
+            "amount",
+            "Quantity exceeds current stock. Enter up to " +
+              fmt(p.count) +
+              " fish.",
+          );
         change.count = p.count - amount;
       }
       if (kind === "Stocking") change.count = p.count + amount;
@@ -257,7 +344,7 @@ function App() {
           (n) => n.toLowerCase() === data.name.toLowerCase(),
         )
       )
-        return fail("Choose a different pond name");
+        return reject("name", "This name is in use. Choose another pond name.");
       patch = {
         ponds: [
           ...ponds,
@@ -275,8 +362,13 @@ function App() {
         market: [{ ...data, price: +data.price, seller: db.name }, ...market],
       };
     else if (form === "Connect biosensor") {
-      if (ponds.some((q) => q.device === data.device))
-        return fail("Device already assigned");
+      if (
+        ponds.some((q) => q.device?.toLowerCase() === data.device.toLowerCase())
+      )
+        return reject(
+          "device",
+          "Device already assigned. Check the ID or choose another device.",
+        );
       patch = { ponds: update(i, { device: data.device }) };
     } else if (form === "Alert settings")
       patch = {
@@ -284,9 +376,48 @@ function App() {
         ponds: ponds.map((q, j) => ({ ...q, limit: +data[j] })),
       };
     else patch = data;
+    if (!review) {
+      if (form === "Connect biosensor" && p.device)
+        return setReview(
+          "Replace " +
+            p.device +
+            " with " +
+            data.device +
+            " on " +
+            p.name +
+            "?",
+        );
+      if (
+        form === "Add record" &&
+        ["Sale", "Expense", "Harvest", "Mortality"].includes(kind)
+      )
+        return setReview(
+          "Record " +
+            kind.toLowerCase() +
+            " of " +
+            fmt(+data.amount) +
+            " " +
+            types[kind] +
+            " for " +
+            p.name +
+            " on " +
+            data.date +
+            "?",
+        );
+    }
     if (!save(patch)) return;
     dialog.current.close();
-    toast.success("Saved on this device");
+    toast.success(
+      {
+        "Add record": kind + " recorded",
+        "Add task": "Task added",
+        "Add listing": "Listing added",
+        "Add pond": "Pond added",
+        "Edit profile": "Profile updated",
+        "Connect biosensor": "Device assignment saved",
+        "Alert settings": "Alert settings saved",
+      }[form] || "Changes saved",
+    );
   }
   function field(
     label,
@@ -309,6 +440,7 @@ function App() {
         ) : (
           <input
             name={name}
+            {...validityProps(name)}
             defaultValue={initial}
             type={type}
             required
@@ -321,6 +453,7 @@ function App() {
             pattern={type === "text" ? ".*\\S.*" : undefined}
           />
         )}
+        {fieldError(name)}
       </label>
     );
   }
@@ -346,20 +479,16 @@ function App() {
           if (menu && e.key === "Escape") {
             toggle(false);
             requestAnimationFrame(() =>
-              document
-                .querySelector(
-                  '[aria-label="Menu" aria-expanded={menu} aria-controls="navigation"]',
-                )
-                .focus(),
+              document.querySelector('[aria-label="Menu"]').focus(),
             );
           }
         }}
         className={menu ? "visibleMenu" : ""}
       >
         <div className="brand">
-          <svg width="37" viewBox="0 0 40 40" fill="#1769ed">
+          <svg width="37" viewBox="0 0 40 40" fill="#023e8a">
             <path d="M1 9 11 15 Q26 0 39 19 Q24 12 12 24 L1 31 5 20Z" />
-            <path fill="#17b8cf" d="M11 27 Q24 15 39 22 Q26 39 11 27" />
+            <path fill="#00b4d8" d="M11 27 Q24 15 39 22 Q26 39 11 27" />
             <circle cx="29" cy="13" r="2" fill="white" />
           </svg>
           Afrifishery
@@ -398,6 +527,8 @@ function App() {
         <header>
           <button
             aria-label="Menu"
+            aria-expanded={menu}
+            aria-controls="navigation"
             className="lg:hidden"
             onClick={() => toggle(true)}
           >
@@ -407,7 +538,7 @@ function App() {
             onClick={() => visit("Settings")}
             className="font-semibold min-w-0"
           >
-            <Warehouse className="text-blue-600 shrink-0" />
+            <Warehouse className="text-[var(--blue)] shrink-0" />
             <span className="truncate">{db.farm}</span>
             <ChevronDown size={15} />
           </button>
@@ -518,6 +649,7 @@ function App() {
                   fallback={
                     <section role="status" className="min-h-80">
                       Loading water trends…
+                      <progress aria-label="Loading water trends" />
                     </section>
                   }
                 >
@@ -535,9 +667,16 @@ function App() {
                   </button>
                 </div>
                 <div className="row my-4 gap-4">
-                  <div className="grow rounded bg-slate-100 h-1.5">
+                  <div
+                    role="progressbar"
+                    aria-label="Task completion"
+                    aria-valuemin={0}
+                    aria-valuenow={showTasks.filter((t) => t.done).length}
+                    aria-valuemax={showTasks.length || 1}
+                    className="grow rounded bg-slate-100 h-1.5"
+                  >
                     <div
-                      className="bg-blue-600 rounded h-full"
+                      className="bg-[var(--blue)] rounded h-full"
                       style={{
                         width:
                           (100 * showTasks.filter((t) => t.done).length) /
@@ -562,13 +701,19 @@ function App() {
                         key={t.i}
                         className="task"
                         aria-pressed={!!t.done}
-                        onClick={() =>
-                          save({
-                            tasks: tasks.map((q, j) =>
-                              t.i === j ? { ...q, done: !q.done } : q,
-                            ),
-                          })
-                        }
+                        onClick={(event) => {
+                          if (event.detail > 1) return;
+                          if (
+                            save({
+                              tasks: tasks.map((q, j) =>
+                                t.i === j ? { ...q, done: !q.done } : q,
+                              ),
+                            })
+                          )
+                            toast.success(
+                              t.done ? "Task reopened" : "Task completed",
+                            );
+                        }}
                       >
                         <span className={t.done ? "box checked" : "box"}>
                           {t.done && <Check size={14} />}
@@ -667,7 +812,7 @@ function App() {
                           >
                             <td>
                               <button>
-                                <Waves color="#2780e8" size={17} />
+                                <Waves color="#0077b6" size={17} />
                                 {p.name}
                               </button>
                             </td>
@@ -793,7 +938,24 @@ function App() {
         </article>
       </main>
       <dialog aria-label={form} ref={dialog} onClose={() => F("")}>
-        <form key={form} onInput={() => fail("")} onSubmit={submit}>
+        <form
+          key={form}
+          noValidate
+          onInvalid={(e) => {
+            e.preventDefault();
+            validate(e.target);
+          }}
+          onBlur={(e) => {
+            if (!issues[e.target.name]) validate(e.target);
+          }}
+          onChange={() => setReview("")}
+          onInput={(e) => {
+            fail("");
+            setReview("");
+            if (issues[e.target.name]) validate(e.target);
+          }}
+          onSubmit={submit}
+        >
           <div className="row">
             <h2>{form}</h2>
             <button
@@ -808,7 +970,14 @@ function App() {
             <>
               <label>
                 Record type
-                <select value={kind} onChange={(e) => K(e.target.value)}>
+                <select
+                  value={kind}
+                  onChange={(e) => {
+                    setIssues({});
+                    setReview("");
+                    K(e.target.value);
+                  }}
+                >
                   {Object.keys(types).map((x) => (
                     <option key={x}>{x}</option>
                   ))}
@@ -908,7 +1077,12 @@ function App() {
             </>
           )}
           {error && (
-            <p role="alert" className="text-red-800">
+            <p
+              ref={feedback}
+              tabIndex={-1}
+              role="alert"
+              className="text-red-800"
+            >
               {error}
             </p>
           )}
@@ -921,7 +1095,14 @@ function App() {
               </p>
               <label>
                 Type DELETE to confirm
-                <input required pattern="DELETE" autoComplete="off" />
+                <input
+                  name="confirmation"
+                  {...validityProps("confirmation")}
+                  required
+                  pattern="DELETE"
+                  autoComplete="off"
+                />
+                {fieldError("confirmation")}
               </label>
               <button className="primary bg-red-800!">Delete local data</button>
             </>
@@ -953,6 +1134,33 @@ function App() {
                 onClick={() => open("Add record", selected)}
               >
                 Add record
+              </button>
+            </>
+          ) : review ? (
+            <>
+              <div
+                className="review"
+                role="status"
+                ref={feedback}
+                tabIndex={-1}
+              >
+                <b>Step 2 of 2 · Review</b>
+                <p>{review}</p>
+              </div>
+              <button
+                className="primary"
+                onClick={(e) => {
+                  if (e.detail > 1) e.preventDefault();
+                }}
+              >
+                Confirm
+              </button>
+              <button
+                type="button"
+                className="link justify-center"
+                onClick={() => setReview("")}
+              >
+                Back to editing
               </button>
             </>
           ) : (

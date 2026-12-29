@@ -17,6 +17,15 @@ async function test(engine, executablePath) {
         await click("Menu");
       await p.locator(".nav").nth(i).click();
     }
+    await p.setViewportSize({ width: 375, height: 740 });
+    await click("Menu");
+    await p.keyboard.press("Escape");
+    await p.locator("aside").waitFor({ state: "hidden" });
+    await visit(1);
+    await p.goBack();
+    await p.getByRole("heading", { name: "Farm overview" }).waitFor();
+    await p.goForward();
+    await p.getByRole("heading", { name: "Ponds", exact: true }).waitFor();
     if (engine === chromium)
       await p.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
     for (let width of [320, 390, 768, 1366]) {
@@ -52,6 +61,12 @@ async function test(engine, executablePath) {
     await p.getByText("Quantity exceeds current stock").waitFor();
     await p.locator("[name=amount]").fill("2");
     await click("Save");
+    await p.locator(".review").waitFor();
+    await p.locator("form").evaluate((form) => {
+      form.requestSubmit();
+      form.requestSubmit();
+    });
+    await p.getByText("Harvest recorded").waitFor();
     await p.reload();
     await p.getByText("24,498").waitFor();
     await p.evaluate(() => {

@@ -5,7 +5,7 @@ body {
     sans-serif;
   background: #f6f8fc;
   color: #13213a;
-  --blue: #125acc;
+  --blue: #005f96;
 }
 button,
 select {
@@ -66,11 +66,8 @@ small {
   margin-bottom: 3px;
 }
 .active {
-  background: #eaf2ff;
+  background: #e1f6fc;
   color: var(--blue);
-}
-svg.lucide {
-  stroke-width: 1.8;
 }
 .nav svg,
 header svg:not([size]),
@@ -108,8 +105,8 @@ header {
 }
 .avatar {
   border-radius: 50%;
-  background: #dceaff;
-  color: #1957ac;
+  background: #caf0f8;
+  color: #023e8a;
   min-width: 36px;
   height: 36px;
   justify-content: center;
@@ -319,7 +316,7 @@ form select {
     background: #f1f6ff;
   }
   .primary:hover {
-    background: #1058ca;
+    background: #023e8a;
   }
   .link:hover {
     text-decoration: underline;
@@ -592,7 +589,7 @@ form select {
   }
 }
 :focus-visible {
-  outline: 3px solid #125acc;
+  outline: 3px solid #005f96;
   outline-offset: 2px;
 }
 button:disabled {
@@ -620,4 +617,52 @@ article section strong {
   .row > .primary {
     flex-shrink: 0;
   }
+}
+button:enabled:active,
+tbody tr:active {
+  filter: brightness(0.88);
+  box-shadow: inset 0 0 0 100vmax #023e8a17;
+  transition: none;
+}
+button:enabled {
+  touch-action: manipulation;
+}
+button:disabled {
+  transform: none;
+}
+input[aria-invalid="true"] {
+  border-color: #b42318 !important;
+  background: #fff6f5 !important;
+}
+.field-error {
+  font-size: 13px;
+  color: #a92218;
+  font-weight: 500;
+}
+.review {
+  background: #e1f6fc;
+  border-radius: 10px;
+  padding: 14px;
+  color: #023e8a;
+}
+.review p {
+  color: inherit;
+  margin-top: 6px;
+}
+progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin-top: 12px;
+  accent-color: var(--blue);
+}
+dialog form button {
+  min-height: 42px;
+}
+dialog form input,
+dialog form select {
+  scroll-margin-block: 4rem;
+}
+button[aria-label="Close menu"]:active {
+  transform: none;
 }

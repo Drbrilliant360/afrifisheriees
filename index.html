@@ -6,7 +6,30 @@
     <title>Afrifishery • Farm management</title>
   </head>
   <body>
-    <div id="root"><p role="status">Loading Afrifishery…</p></div>
+    <div id="root">
+      <p role="status">
+        Loading Afrifishery…
+        <progress aria-label="Loading Afrifishery"></progress>
+      </p>
+    </div>
+    <script>
+      window.addEventListener(
+        "error",
+        (event) => {
+          if (event.target?.tagName !== "SCRIPT") return;
+          const loading = document.querySelector("#root > [role=status]");
+          if (!loading) return;
+          loading.setAttribute("role", "alert");
+          loading.textContent =
+            "Afrifishery couldn’t load. Check your connection and try again. ";
+          const retry = document.createElement("button");
+          retry.textContent = "Reload";
+          retry.onclick = () => location.reload();
+          loading.append(retry);
+        },
+        true,
+      );
+    </script>
     <script type="module" src="/main.jsx"></script>
   </body>
 </html>

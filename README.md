@@ -13,3 +13,9 @@ Run `npx playwright install --with-deps chromium firefox webkit`, start the app,
 The suite uses disposable browser contexts. It checks navigation and page width at 320, 390, 768 and 1366 pixels in three engines, then tests validation, saving, pagination, empty lists, local deletion and unreadable storage. It also runs axe-core on each primary screen in Chromium at 390 pixels. These checks do not replace physical-device or screen-reader testing.
 
 Settings → Delete local profile removes the farmDB entry for this browser origin after typed confirmation. Sample records reappear on reload. No hosted accounts exist in this frontend.
+
+## Interface
+
+Interface icons use Hugeicons React with the free core set. The custom fish brand mark remains inline SVG. The [Coolors ocean palette](https://coolors.co/palette/03045e-023e8a-0077b6-0096c7-00b4d8-48cae4-90e0ef-ade8f4-caf0f8) guides the blues and cyan accents, with darker shades for contrast.
+
+Browser Back and Forward follow section changes. Harvest, mortality, expense, sale and replacement sensor submissions include a review step. Current writes are synchronous and local. Future server-backed transactions will need server-side duplicate protection.

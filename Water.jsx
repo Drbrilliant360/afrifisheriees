@@ -86,8 +86,8 @@ export default function Water({ ponds, metrics, units }) {
             >
               <defs>
                 <linearGradient id="water" x2="0" y2="1">
-                  <stop stopColor="#3386ff" stopOpacity=".24" />
-                  <stop offset="1" stopColor="#3386ff" stopOpacity=".015" />
+                  <stop stopColor="#0096c7" stopOpacity=".24" />
+                  <stop offset="1" stopColor="#0096c7" stopOpacity=".015" />
                 </linearGradient>
               </defs>
               <CartesianGrid
@@ -116,7 +116,7 @@ export default function Water({ ponds, metrics, units }) {
                 unit={" " + units[m]}
                 dataKey="value"
                 type="monotone"
-                stroke="#1761d8"
+                stroke="#0077b6"
                 strokeWidth={2.8}
                 fill="url(#water)"
                 isAnimationActive={false}

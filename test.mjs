@@ -17,6 +17,7 @@ await click("Add record");
 await p.getByLabel("Record type").selectOption("Harvest");
 await p.locator("[name=amount]").fill("100");
 await click("Save");
+await click("Confirm");
 await p.reload();
 await p.getByText("24,400").waitFor();
 await p.setViewportSize({ width: 375, height: 810 });
