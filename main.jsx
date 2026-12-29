@@ -227,7 +227,8 @@ function Water({ ponds }) {
               />
               <XAxis
                 dataKey="time"
-                interval={daily ? 0 : 3}
+                interval="preserveStartEnd"
+                minTickGap={22}
                 dy={9}
                 tickLine={false}
                 axisLine={false}
@@ -689,10 +690,13 @@ function App() {
                             </button>
                           </td>
                           <td>{p.species}</td>
-                          <td>{fmt(p.count)}</td>
-                          <td>{p.weight} g</td>
+                          <td data-label="Fish count">{fmt(p.count)}</td>
+                          <td data-label="Avg. weight">{p.weight} g</td>
                           {metrics.map((x, j) => (
-                            <td key={x}>
+                            <td
+                              key={x}
+                              data-label={["Oxygen", "Temp.", "pH"][j]}
+                            >
                               {p.values ? p.values[j] + " " + units[j] : "—"}
                             </td>
                           ))}
@@ -781,10 +785,6 @@ function App() {
               </button>
             </section>
           )}
-          <p className="text-center">
-            Demo farm · Simulated sensor data, weather and trends · Changes
-            saved locally
-          </p>
         </article>
       </main>
       <dialog ref={dialog} onClose={() => F("")}>
