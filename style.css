@@ -5,7 +5,7 @@ body {
     sans-serif;
   background: #f6f8fc;
   color: #13213a;
-  --blue: #1766e9;
+  --blue: #125acc;
 }
 button,
 select {
@@ -54,7 +54,7 @@ small {
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 1.25px;
-  color: #8996aa;
+  color: #53647b;
   font-weight: 650;
   margin: 26px 13px 10px;
 }
@@ -81,7 +81,7 @@ header svg:not([size]),
 .badge {
   margin-left: auto;
   background: #ffebe9;
-  color: #dc493f;
+  color: #ae2821;
   padding: 1px 7px;
   border-radius: 7px;
   font-size: 12px;
@@ -135,7 +135,7 @@ h2 {
   font-weight: 660;
 }
 p {
-  color: #738097;
+  color: #53647b;
   font-size: 13px;
 }
 .primary {
@@ -176,7 +176,7 @@ strong {
 em {
   font-style: normal;
   font-size: 15px;
-  color: #768398;
+  color: #53647b;
   letter-spacing: 0;
   font-weight: 500;
 }
@@ -198,7 +198,7 @@ input:not([type="checkbox"]) {
   border-bottom: 1px solid #ebeff5;
   gap: 23px;
   margin-top: 14px;
-  color: #748196;
+  color: #53647b;
   font-size: 13px;
 }
 .tabs button {
@@ -210,7 +210,7 @@ input:not([type="checkbox"]) {
   color: var(--blue);
 }
 .recharts-cartesian-axis-tick-value {
-  fill: #7a899f;
+  fill: #53647b;
   font-size: 11px;
 }
 .link {
@@ -254,7 +254,7 @@ th {
   background: #f7f9fc;
   font-size: 12px;
   font-weight: 550;
-  color: #728098;
+  color: #53647b;
 }
 td,
 th {
@@ -271,7 +271,7 @@ td button {
 }
 .pill {
   background: #e5f8ef;
-  color: #09805e;
+  color: #076348;
   border-radius: 20px;
   padding: 4px 10px;
   font-weight: 550;
@@ -284,7 +284,7 @@ td button {
 }
 .warn {
   background: #fff1df;
-  color: #b96704;
+  color: #934a03;
 }
 dialog {
   margin: auto;
@@ -367,7 +367,7 @@ form select {
   .stat {
     font-size: 12px;
   }
-  .stat .recharts-wrapper {
+  .stat .spark {
     display: none;
   }
   .stat .flex {
@@ -406,7 +406,7 @@ form select {
   article > div.grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-  .stat .recharts-wrapper {
+  .stat .spark {
     max-width: 65px;
   }
   .stat {
@@ -589,5 +589,35 @@ form select {
   }
   td:first-child button {
     max-width: 60%;
+  }
+}
+:focus-visible {
+  outline: 3px solid #125acc;
+  outline-offset: 2px;
+}
+button:disabled {
+  color: #58677a;
+  cursor: default;
+}
+nav button {
+  min-height: 44px;
+}
+article,
+dialog,
+header {
+  overflow-wrap: anywhere;
+}
+article section strong {
+  white-space: normal;
+}
+.spark {
+  min-width: 0;
+}
+@media (max-width: 640px) {
+  .row > div {
+    min-width: 0;
+  }
+  .row > .primary {
+    flex-shrink: 0;
   }
 }

@@ -1,14 +1,6 @@
 import React, { useState, useRef } from "react";
 import { createRoot } from "react-dom/client";
-import {
-  AreaChart,
-  Area,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-} from "recharts";
+import { Paged, Recovery } from "./ux";
 import { Toaster, toast } from "sonner";
 import {
   LayoutDashboard,
@@ -123,143 +115,33 @@ function Trend({ i }) {
     [5, 13, 12, 16, 21, 17, 24, 23, 29, 27, 36],
     [6, 12, 9, 21, 17, 22, 29, 21, 24, 30, 35],
     [12, 18, 15, 27, 23, 17, 25, 21, 29, 26, 32],
-  ][i].map((v, j) => ({ v }));
+  ][i]
+    .map((v, j) => j * 8.6 + 2 + "," + (42 - v))
+    .join(" ");
   return (
-    <AreaChart width={90} height={44} data={points}>
-      <defs>
-        <linearGradient id={"g" + i} x2="0" y2="1">
-          <stop stopColor={colors[i]} stopOpacity=".22" />
-          <stop offset="1" stopColor={colors[i]} stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <Area
-        isAnimationActive={false}
-        type="monotone"
-        dataKey="v"
-        stroke={colors[i]}
-        strokeWidth={2}
-        fill={"url(#g" + i + ")"}
+    <svg
+      className="spark"
+      width="90"
+      height="44"
+      viewBox="0 0 90 44"
+      aria-hidden="true"
+    >
+      <polygon
+        points={"2,44 " + points + " 88,44"}
+        fill={colors[i]}
+        opacity=".09"
       />
-    </AreaChart>
+      <polyline
+        points={points}
+        fill="none"
+        stroke={colors[i]}
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }
-function Water({ ponds }) {
-  const [m, M] = useState(0),
-    [period, P] = useState("Last 24 hours"),
-    [unit, U] = useState("All ponds");
-  const sample = ponds.filter(
-    (p) => (unit === "All ponds" || unit === p.name) && p.values,
-  );
-  const avg = sample.reduce((s, p) => s + p.values[m], 0) / sample.length;
-  const daily = period === "Last 7 days";
-  const data = (
-    daily
-      ? [0.1, -0.6, 0.35, 0.6, -0.4, 0.3, 0]
-      : [
-          0.2, 0.35, 0.1, 0.24, -0.12, -0.45, -0.32, -0.55, -0.8, -0.68, -0.95,
-          -0.6, -0.35, -0.44, 0.2, 0.55, 0.39, 0.78, 0.64, 0.32, 0.53, 0.25,
-          0.1, 0.28, 0,
-        ]
-  ).map((v, i, a) => {
-    let d = new Date(
-      Date.now() - (a.length - 1 - i) * (daily ? 24 : 1) * 3600000,
-    );
-    return {
-      time: daily
-        ? d.toLocaleDateString("en", { weekday: "short" })
-        : String(d.getHours()).padStart(2, "0") + ":00",
-      value: +(avg + v * [1, 1.5, 0.3][m]).toFixed(2),
-    };
-  });
-  return (
-    <section>
-      <div className="row flex-wrap gap-2">
-        <h2>Water quality</h2>
-        <div className="flex gap-2">
-          {[
-            [unit, U, ["All ponds", ...ponds.map((p) => p.name)]],
-            [period, P, ["Last 24 hours", "Last 7 days"]],
-          ].map(([v, set, list], i) => (
-            <select
-              key={i}
-              aria-label={i ? "Period" : "Pond"}
-              value={v}
-              onChange={(e) => set(e.target.value)}
-            >
-              {list.map((x) => (
-                <option key={x}>{x}</option>
-              ))}
-            </select>
-          ))}
-        </div>
-      </div>
-      <div className="tabs">
-        {metrics.map((x, i) => (
-          <button
-            key={x}
-            className={m === i ? "selected" : ""}
-            onClick={() => M(i)}
-          >
-            {x}
-          </button>
-        ))}
-      </div>
-      {sample.length ? (
-        <>
-          <div className="my-4 text-xs text-slate-500">
-            Simulated trend {units[m] && "(" + units[m] + ")"}
-          </div>
-          <ResponsiveContainer width="100%" height={200}>
-            <AreaChart
-              data={data}
-              margin={{ right: 20, left: 0, bottom: 0, top: 6 }}
-            >
-              <defs>
-                <linearGradient id="water" x2="0" y2="1">
-                  <stop stopColor="#3386ff" stopOpacity=".24" />
-                  <stop offset="1" stopColor="#3386ff" stopOpacity=".015" />
-                </linearGradient>
-              </defs>
-              <CartesianGrid
-                stroke="#dde5ef"
-                vertical={false}
-                strokeDasharray="4 4"
-              />
-              <XAxis
-                dataKey="time"
-                interval="preserveStartEnd"
-                minTickGap={22}
-                dy={9}
-                tickLine={false}
-                axisLine={false}
-              />
-              <YAxis
-                width={34}
-                tickLine={false}
-                axisLine={false}
-                tickFormatter={(v) => Number(v.toFixed(2))}
-                domain={["auto", "auto"]}
-              />
-              <Tooltip labelFormatter={(t) => t} />
-              <Area
-                name={metrics[m]}
-                unit={" " + units[m]}
-                dataKey="value"
-                type="monotone"
-                stroke="#2475f6"
-                strokeWidth={2.8}
-                fill="url(#water)"
-                isAnimationActive={false}
-              />
-            </AreaChart>
-          </ResponsiveContainer>
-        </>
-      ) : (
-        <p>No readings yet</p>
-      )}
-    </section>
-  );
-}
+const Water = React.lazy(() => import("./Water"));
 function App() {
   const [db, set] = useState(
     () => JSON.parse(localStorage.farmDB || "null") || seed,
@@ -271,11 +153,25 @@ function App() {
     [kind, K] = useState("Feeding"),
     [selected, S] = useState(0);
   const dialog = useRef();
+  const [error, fail] = useState("");
+  React.useEffect(() => {
+    if (!menu) return;
+    document.querySelector("aside .active")?.focus();
+    const close = () => toggle(false);
+    const wide = matchMedia("(min-width:1024px)");
+    wide.addEventListener("change", close);
+    return () => wide.removeEventListener("change", close);
+  }, [menu]);
+  React.useEffect(() => {
+    if (form)
+      dialog.current.querySelector("input,select,button.primary")?.focus();
+  }, [form]);
   const pond = ponds[selected];
   const alert = (p) => p.values && p.values[0] < p.limit;
   const alerts = ponds.filter(alert);
   const home = page === "Dashboard";
   const open = (title, index = 0, type = "Feeding") => {
+    fail("");
     S(index);
     K(type);
     F(title);
@@ -283,8 +179,17 @@ function App() {
   };
   const save = (patch) => {
     const next = { ...db, ...patch };
-    localStorage.farmDB = JSON.stringify(next);
+    try {
+      localStorage.farmDB = JSON.stringify(next);
+    } catch {
+      const message =
+        "Could not save. Check free space and browser storage permissions.";
+      if (form) fail(message);
+      else toast.error(message);
+      return false;
+    }
     set(next);
+    return true;
   };
   const visit = (x) => {
     go(x);
@@ -315,7 +220,18 @@ function App() {
     ponds.map((p, j) => (i === j ? { ...p, ...patch } : p));
   function submit(e) {
     e.preventDefault();
-    const data = Object.fromEntries(new FormData(e.target));
+    if (form === "Delete local profile") {
+      try {
+        localStorage.removeItem("farmDB");
+      } catch {
+        return fail("Could not delete data. Check browser permissions.");
+      }
+      location.reload();
+      return;
+    }
+    const data = Object.fromEntries(
+      [...new FormData(e.target)].map(([key, value]) => [key, value.trim()]),
+    );
     const i = names.indexOf(data.pond),
       p = ponds[i];
     let patch;
@@ -324,8 +240,7 @@ function App() {
         r = { ...data, type: kind, amount };
       let change = {};
       if (kind === "Harvest" || kind === "Mortality") {
-        if (amount > p.count)
-          return toast.error("Quantity exceeds current stock");
+        if (amount > p.count) return fail("Quantity exceeds current stock");
         change.count = p.count - amount;
       }
       if (kind === "Stocking") change.count = p.count + amount;
@@ -337,8 +252,12 @@ function App() {
       patch = { ponds: update(i, change), records: [r, ...records] };
     } else if (form === "Add task") patch = { tasks: [...tasks, data] };
     else if (form === "Add pond") {
-      if (names.includes(data.name.trim()) || data.name.trim() === "All ponds")
-        return toast.error("Choose a different pond name");
+      if (
+        [...names, "All ponds"].some(
+          (n) => n.toLowerCase() === data.name.toLowerCase(),
+        )
+      )
+        return fail("Choose a different pond name");
       patch = {
         ponds: [
           ...ponds,
@@ -357,7 +276,7 @@ function App() {
       };
     else if (form === "Connect biosensor") {
       if (ponds.some((q) => q.device === data.device))
-        return toast.error("Device already assigned");
+        return fail("Device already assigned");
       patch = { ponds: update(i, { device: data.device }) };
     } else if (form === "Alert settings")
       patch = {
@@ -365,7 +284,7 @@ function App() {
         ponds: ponds.map((q, j) => ({ ...q, limit: +data[j] })),
       };
     else patch = data;
-    save(patch);
+    if (!save(patch)) return;
     dialog.current.close();
     toast.success("Saved on this device");
   }
@@ -395,7 +314,10 @@ function App() {
             required
             min={type === "number" ? min : undefined}
             step={type === "number" ? step : undefined}
-            max={max}
+            max={
+              max ?? (type === "number" ? Number.MAX_SAFE_INTEGER : undefined)
+            }
+            maxLength={type === "text" ? 80 : undefined}
             pattern={type === "text" ? ".*\\S.*" : undefined}
           />
         )}
@@ -418,7 +340,22 @@ function App() {
           onClick={() => toggle(false)}
         />
       )}
-      <aside className={menu ? "visibleMenu" : ""}>
+      <aside
+        id="navigation"
+        onKeyDown={(e) => {
+          if (menu && e.key === "Escape") {
+            toggle(false);
+            requestAnimationFrame(() =>
+              document
+                .querySelector(
+                  '[aria-label="Menu" aria-expanded={menu} aria-controls="navigation"]',
+                )
+                .focus(),
+            );
+          }
+        }}
+        className={menu ? "visibleMenu" : ""}
+      >
         <div className="brand">
           <svg width="37" viewBox="0 0 40 40" fill="#1769ed">
             <path d="M1 9 11 15 Q26 0 39 19 Q24 12 12 24 L1 31 5 20Z" />
@@ -440,7 +377,13 @@ function App() {
                 (page === x ? "active" : "") +
                 (x === "Settings" ? " mt-auto border-t border-slate-100" : "")
               }
-              onClick={() => visit(x)}
+              aria-current={page === x ? "page" : undefined}
+              onClick={() => {
+                visit(x);
+                requestAnimationFrame(() =>
+                  document.querySelector("h1").focus(),
+                );
+              }}
             >
               <Icon />
               {x}
@@ -451,7 +394,7 @@ function App() {
           </React.Fragment>
         ))}
       </aside>
-      <main>
+      <main inert={menu}>
         <header>
           <button
             aria-label="Menu"
@@ -482,7 +425,7 @@ function App() {
           </button>
           <button
             className="avatar"
-            aria-label="Profile"
+            title="Profile"
             onClick={() => visit("Settings")}
           >
             {db.name
@@ -490,12 +433,13 @@ function App() {
               .map((x) => x[0])
               .join("")
               .slice(0, 2)}
+            <span className="sr-only"> Profile</span>
           </button>
         </header>
         <article>
           <div className="row gap-2">
             <div>
-              <h1>{home ? "Farm overview" : page}</h1>
+              <h1 tabIndex={-1}>{home ? "Farm overview" : page}</h1>
               <p className="flex items-center gap-2">
                 <CalendarDays size={15} />
                 {new Date().toLocaleDateString("en-GB", {
@@ -568,7 +512,19 @@ function App() {
             </div>
           )}
           <div className={home ? "panels" : "contents"}>
-            {(home || page === "Water quality") && <Water ponds={ponds} />}
+            {(home || page === "Water quality") && (
+              <Recovery label="water trends">
+                <React.Suspense
+                  fallback={
+                    <section role="status" className="min-h-80">
+                      Loading water trends…
+                    </section>
+                  }
+                >
+                  <Water ponds={ponds} metrics={metrics} units={units} />
+                </React.Suspense>
+              </Recovery>
+            )}
             {(home || page === "Tasks") && (
               <section>
                 <div className="row">
@@ -595,34 +551,45 @@ function App() {
                     done
                   </p>
                 </div>
-                {showTasks.slice(0, home ? 4 : undefined).map((t) => (
-                  <button
-                    key={t.i}
-                    className="task"
-                    onClick={() =>
-                      save({
-                        tasks: tasks.map((q, j) =>
-                          t.i === j ? { ...q, done: !q.done } : q,
-                        ),
-                      })
-                    }
-                  >
-                    <span className={t.done ? "box checked" : "box"}>
-                      {t.done && <Check size={14} />}
-                    </span>
-                    <div className="text-left">
-                      <b
-                        className={t.done ? "line-through text-slate-400" : ""}
+                <Paged
+                  key={page + tasks.length}
+                  items={home ? showTasks.slice(0, 4) : showTasks}
+                  empty="No tasks scheduled. Add a task to get started."
+                >
+                  {(rows) =>
+                    rows.map((t) => (
+                      <button
+                        key={t.i}
+                        className="task"
+                        aria-pressed={!!t.done}
+                        onClick={() =>
+                          save({
+                            tasks: tasks.map((q, j) =>
+                              t.i === j ? { ...q, done: !q.done } : q,
+                            ),
+                          })
+                        }
                       >
-                        {t.name}
-                      </b>
-                      <p>
-                        {t.pond} {!home && t.date}
-                      </p>
-                    </div>
-                    <p className="ml-auto">{t.time}</p>
-                  </button>
-                ))}
+                        <span className={t.done ? "box checked" : "box"}>
+                          {t.done && <Check size={14} />}
+                        </span>
+                        <div className="text-left">
+                          <b
+                            className={
+                              t.done ? "line-through text-slate-600" : ""
+                            }
+                          >
+                            {t.name}
+                          </b>
+                          <p>
+                            {t.pond} {!home && t.date}
+                          </p>
+                        </div>
+                        <p className="ml-auto">{t.time}</p>
+                      </button>
+                    ))
+                  }
+                </Paged>
                 {home && (
                   <div className="flex justify-center mt-3">
                     {link("Tasks", "View all tasks")}
@@ -657,76 +624,91 @@ function App() {
                   {db.sms ? "enabled" : "off"}.
                 </p>
               )}
-              <div className="overflow-x-auto">
-                <table>
-                  <thead>
-                    <tr>
-                      {[
-                        "Pond",
-                        "Species",
-                        "Fish count",
-                        "Avg. weight",
-                        "Oxygen",
-                        "Temp.",
-                        "pH",
-                        home ? "Status" : "Source",
-                        "",
-                      ].map((x) => (
-                        <th key={x}>{x}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {ponds.map((p, i) =>
-                      page === "Alerts" && !alert(p) ? null : (
-                        <tr
-                          key={p.name}
-                          onClick={() => open("Pond details", i)}
-                        >
-                          <td>
-                            <button>
-                              <Waves color="#2780e8" size={17} />
-                              {p.name}
-                            </button>
-                          </td>
-                          <td>{p.species}</td>
-                          <td data-label="Fish count">{fmt(p.count)}</td>
-                          <td data-label="Avg. weight">{p.weight} g</td>
-                          {metrics.map((x, j) => (
-                            <td
-                              key={x}
-                              data-label={["Oxygen", "Temp.", "pH"][j]}
-                            >
-                              {p.values ? p.values[j] + " " + units[j] : "—"}
-                            </td>
+              <Paged
+                key={page + ponds.length}
+                items={page === "Alerts" ? alerts : ponds}
+                empty={
+                  page === "Alerts"
+                    ? "No active alerts"
+                    : "No ponds yet. Add a pond to get started."
+                }
+              >
+                {(rows) => (
+                  <div className="overflow-x-auto">
+                    <table>
+                      <thead>
+                        <tr>
+                          {[
+                            "Pond",
+                            "Species",
+                            "Fish count",
+                            "Avg. weight",
+                            "Oxygen",
+                            "Temp.",
+                            "pH",
+                            home ? "Status" : "Source",
+                            "",
+                          ].map((x) => (
+                            <th key={x}>
+                              {x || (
+                                <span className="sr-only">Pond details</span>
+                              )}
+                            </th>
                           ))}
-                          <td>
-                            {home ? (
-                              <span
-                                className={"pill " + (alert(p) ? "warn" : "")}
-                              >
-                                {!p.values
-                                  ? "Unmeasured"
-                                  : alert(p)
-                                    ? "Low oxygen"
-                                    : "Normal"}
-                              </span>
-                            ) : page === "Biosensors" ? (
-                              p.device || "Unpaired"
-                            ) : (
-                              p.source || p.device || "—"
-                            )}
-                          </td>
-                          <td>
-                            <ChevronRight size={16} />
-                          </td>
                         </tr>
-                      ),
-                    )}
-                  </tbody>
-                </table>
-              </div>
-              {page === "Alerts" && !alerts.length && <p>No active alerts</p>}
+                      </thead>
+                      <tbody>
+                        {rows.map((p) => (
+                          <tr
+                            key={p.name}
+                            onClick={() =>
+                              open("Pond details", ponds.indexOf(p))
+                            }
+                          >
+                            <td>
+                              <button>
+                                <Waves color="#2780e8" size={17} />
+                                {p.name}
+                              </button>
+                            </td>
+                            <td>{p.species}</td>
+                            <td data-label="Fish count">{fmt(p.count)}</td>
+                            <td data-label="Avg. weight">{p.weight} g</td>
+                            {metrics.map((x, j) => (
+                              <td
+                                key={x}
+                                data-label={["Oxygen", "Temp.", "pH"][j]}
+                              >
+                                {p.values ? p.values[j] + " " + units[j] : "—"}
+                              </td>
+                            ))}
+                            <td>
+                              {home ? (
+                                <span
+                                  className={"pill " + (alert(p) ? "warn" : "")}
+                                >
+                                  {!p.values
+                                    ? "Unmeasured"
+                                    : alert(p)
+                                      ? "Low oxygen"
+                                      : "Normal"}
+                                </span>
+                              ) : page === "Biosensors" ? (
+                                p.device || "Unpaired"
+                              ) : (
+                                p.source || p.device || "—"
+                              )}
+                            </td>
+                            <td>
+                              <ChevronRight size={16} />
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </Paged>
             </section>
           )}
           {page === "Finances" && (
@@ -738,36 +720,53 @@ function App() {
           {["Farm records", "Finances"].includes(page) && (
             <section>
               <h2>Activity log</h2>
-              {(page === "Finances" ? financial : records).map((r, i) => (
-                <div className="row py-4 border-b border-slate-100" key={i}>
-                  <div>
-                    <b>{r.type}</b>
-                    <p>
-                      {r.pond} · {r.date}
-                    </p>
-                  </div>
-                  {r.values
-                    ? r.values.join(" / ")
-                    : fmt(r.amount) + " " + types[r.type]}
-                </div>
-              ))}
-              {page === "Finances" && !financial.length && (
-                <p>No sales or expenses recorded yet.</p>
-              )}
+              <Paged
+                key={page + records.length}
+                items={page === "Finances" ? financial : records}
+                empty={
+                  page === "Finances"
+                    ? "No sales or expenses recorded yet."
+                    : "No farm records yet. Add a record to get started."
+                }
+              >
+                {(rows) =>
+                  rows.map((r, i) => (
+                    <div className="row py-4 border-b border-slate-100" key={i}>
+                      <div>
+                        <b>{r.type}</b>
+                        <p>
+                          {r.pond} · {r.date}
+                        </p>
+                      </div>
+                      {r.values
+                        ? r.values.join(" / ")
+                        : fmt(r.amount) + " " + types[r.type]}
+                    </div>
+                  ))
+                }
+              </Paged>
             </section>
           )}
           {page === "Marketplace" && (
-            <div className="grid sm:grid-cols-2 gap-4">
-              {market.map((l, i) => (
-                <section key={i}>
-                  <h2>{l.name}</h2>
-                  <p>{l.seller}</p>
-                  <b>
-                    TZS {fmt(l.price)} / {l.unit}
-                  </b>
-                </section>
-              ))}
-            </div>
+            <Paged
+              key={market.length}
+              items={market}
+              empty="No products listed yet."
+            >
+              {(rows) => (
+                <div className="grid sm:grid-cols-2 gap-4">
+                  {rows.map((l, i) => (
+                    <section key={i}>
+                      <h2>{l.name}</h2>
+                      <p>{l.seller}</p>
+                      <b>
+                        TZS {fmt(l.price)} / {l.unit}
+                      </b>
+                    </section>
+                  ))}
+                </div>
+              )}
+            </Paged>
           )}
           {page === "Settings" && (
             <section>
@@ -783,12 +782,18 @@ function App() {
               >
                 Alert settings
               </button>
+              <button
+                className="mt-6 text-red-800"
+                onClick={() => open("Delete local profile")}
+              >
+                Delete local profile
+              </button>
             </section>
           )}
         </article>
       </main>
-      <dialog ref={dialog} onClose={() => F("")}>
-        <form key={form} onSubmit={submit}>
+      <dialog aria-label={form} ref={dialog} onClose={() => F("")}>
+        <form key={form} onInput={() => fail("")} onSubmit={submit}>
           <div className="row">
             <h2>{form}</h2>
             <button
@@ -902,7 +907,25 @@ function App() {
               {field("Unit", "unit", "kg", ["kg", "bag", "piece"])}
             </>
           )}
-          {form === "Pond details" ? (
+          {error && (
+            <p role="alert" className="text-red-800">
+              {error}
+            </p>
+          )}
+          {form === "Delete local profile" ? (
+            <>
+              <p>
+                This permanently removes your profile and all farm records,
+                tasks, settings and listings from this browser. The sample farm
+                will reopen.
+              </p>
+              <label>
+                Type DELETE to confirm
+                <input required pattern="DELETE" autoComplete="off" />
+              </label>
+              <button className="primary bg-red-800!">Delete local data</button>
+            </>
+          ) : form === "Pond details" ? (
             <>
               <h2>
                 {pond.name} · {pond.species}
@@ -940,4 +963,8 @@ function App() {
     </>
   );
 }
-createRoot(document.getElementById("root")).render(<App />);
+createRoot(document.getElementById("root")).render(
+  <Recovery label="your farm">
+    <App />
+  </Recovery>,
+);
