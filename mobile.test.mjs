@@ -35,12 +35,18 @@ for (const [engine, executablePath] of [
           ["touchMove", 200],
           ["touchMove", 70],
           ["touchEnd", 0],
-        ])
+        ]) {
           await session.send("Input.dispatchTouchEvent", {
             type,
             touchPoints: x ? [{ x, y: 180 }] : [],
           });
+          await page.waitForTimeout(60);
+        }
         await page.waitForSelector(".photo1");
+        await session.detach();
+        await page.locator(".photo1").evaluate((image) => image.decode());
+        // Let the browser finish the swipe gesture before starting a separate tap.
+        await page.waitForTimeout(350);
       }
       await tap(".farm-menu");
       await tap('#farm-nav a[href="#products"]');

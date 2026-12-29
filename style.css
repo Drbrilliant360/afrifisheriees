@@ -744,3 +744,12 @@ button[aria-label="Close menu"]:active {
     font-size: 19px;
   }
 }
+@media (prefers-reduced-motion: reduce) {
+  button:enabled:active,
+  .landing .farm-btn:active {
+    transform: none;
+  }
+  .landing .farm-btn:active {
+    filter: brightness(0.9);
+  }
+}

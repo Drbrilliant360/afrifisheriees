@@ -1,3 +1,4 @@
+import { useButtonMotion } from "./motion";
 import React from "react";
 import { createRoot } from "react-dom/client";
 import { Recovery } from "./ux";
@@ -9,6 +10,7 @@ const isPublic = () =>
   ["", "#home", "#products", "#farm", "#contact"].includes(location.hash);
 function Site() {
   const [landing, setLanding] = React.useState(isPublic);
+  useButtonMotion(landing);
   React.useEffect(() => {
     const change = () => {
       setLanding(isPublic());

@@ -32,3 +32,7 @@ The root URL opens Afrifishery. Use #dashboard for the existing Afrifishery work
 The call links use the phone number on the profile logo. Confirm current contact details and permission to publish the farm images before a public launch.
 
 Run `node mobile.test.mjs` with the same server and browser environment variables for touch checks in Chromium and WebKit. This covers the public site, dashboard entry and exit, and recording a feeding in portrait and landscape. Chromium also exercises a horizontal gallery swipe.
+
+## Button feedback
+
+The React hook in `motion.js` uses Anime.js scopes to animate arrow movement, feature selections, task updates and button releases. The scopes restore inline styles when animations end or the page changes. The hook skips keyboard activation and respects changes to the reduced-motion preference. See the [Anime.js React guide](https://animejs.com/documentation/getting-started/using-with-react/).

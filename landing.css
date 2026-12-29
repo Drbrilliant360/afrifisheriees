@@ -841,3 +841,29 @@
     font-size: clamp(17px, 5.3vw, 24px);
   }
 }
+.landing .farm-btn,
+.landing .options button,
+.landing .controls button {
+  touch-action: manipulation;
+}
+.landing .options button {
+  min-height: 46px;
+  transition:
+    background-color 150ms ease-out,
+    color 150ms ease-out;
+}
+.landing .farm-btn:focus-visible,
+.landing .controls button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px #005f96;
+}
+@media (hover: hover) {
+  .landing .options button[aria-pressed="false"]:hover {
+    background: #d9eeed;
+  }
+  .landing .mint:hover {
+    background: #bcf9ec;
+    filter: none;
+  }
+}

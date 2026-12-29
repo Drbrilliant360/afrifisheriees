@@ -7,7 +7,25 @@ const b = await chromium.launch({
 const p = await b.newPage({ viewport: { width: 1366, height: 930 } });
 p.setDefaultTimeout(3000);
 p.on("pageerror", console.error);
-await p.goto("http://localhost:5173/#dashboard");
+await p.goto(process.env.APP_URL || "http://localhost:5173");
+const arrow = p.locator(".mint svg");
+await p.hover(".mint");
+await p.waitForFunction(
+  () => document.querySelector(".mint svg").style.transform,
+);
+await p.emulateMedia({ reducedMotion: "reduce" });
+await p.waitForFunction(
+  () => !document.querySelector(".mint svg").style.transform,
+);
+await p.mouse.move(0, 0);
+await p.hover(".mint");
+assert.equal(
+  await arrow.evaluate((icon) => getComputedStyle(icon).transform),
+  "none",
+);
+await p.emulateMedia({ reducedMotion: "no-preference" });
+await p.click(".mint");
+await p.waitForSelector(".brand");
 await p.waitForSelector("h1");
 await p.waitForTimeout(500);
 await p.screenshot({ path: "/tmp/desk.png" });
