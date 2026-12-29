@@ -482,6 +482,13 @@ export default function App() {
         }}
         className={menu ? "visibleMenu" : ""}
       >
+        <button
+          className="drawer-close"
+          aria-label="Close navigation"
+          onClick={() => toggle(false)}
+        >
+          <X />
+        </button>
         <a
           href="#home"
           aria-label="Afrifishery – return to farm homepage"

@@ -666,3 +666,81 @@ dialog form select {
 button[aria-label="Close menu"]:active {
   transform: none;
 }
+.drawer-close {
+  display: none;
+}
+@media (max-width: 1023px) {
+  main > header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+  aside.visibleMenu {
+    width: min(305px, 88vw);
+    padding-bottom: calc(22px + env(safe-area-inset-bottom));
+    overscroll-behavior: contain;
+  }
+  .drawer-close {
+    display: flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    right: 12px;
+    top: 19px;
+  }
+  .visibleMenu .brand {
+    margin-right: 44px;
+  }
+  .visibleMenu small {
+    margin-top: 14px;
+  }
+  .visibleMenu .nav {
+    min-height: 46px;
+  }
+  body:has(.visibleMenu),
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+  article :focus-visible {
+    scroll-margin-top: 80px;
+  }
+  header button[aria-label] {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+  }
+  .avatar {
+    min-width: 44px;
+  }
+  dialog form input:not([type="checkbox"]),
+  dialog form select {
+    font-size: 16px;
+  }
+  dialog form button[aria-label="Close"] {
+    min-width: 44px;
+    justify-content: center;
+  }
+}
+@media (max-width: 640px) {
+  .row.flex-wrap select {
+    min-height: 44px;
+    font-size: 16px;
+    padding: 6px;
+  }
+  .tabs button {
+    min-height: 46px;
+  }
+  dialog {
+    max-height: calc(100dvh - 24px);
+  }
+}
+@media (max-width: 370px) {
+  .row.flex-wrap > div {
+    flex-direction: column;
+  }
+  .visibleMenu .brand {
+    font-size: 19px;
+  }
+}

@@ -89,7 +89,10 @@ export default function Landing() {
       toggle(false);
     };
     const escape = (e) => {
-      if (e.key === "Escape") toggle(false);
+      if (e.key === "Escape" && document.querySelector("#farm-nav.shown")) {
+        toggle(false);
+        document.querySelector(".farm-menu")?.focus();
+      }
     };
     window.addEventListener("hashchange", update);
     window.addEventListener("keydown", escape);
@@ -98,11 +101,38 @@ export default function Landing() {
       window.removeEventListener("keydown", escape);
     };
   }, []);
+  const start = React.useRef(null);
+  function swipe(e) {
+    const origin = start.current;
+    start.current = null;
+    if (!origin || e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - origin.clientX;
+    const dy = e.changedTouches[0].clientY - origin.clientY;
+    if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.5))
+      slide(
+        (current) =>
+          (current + (dx < 0 ? 1 : -1) + photos.length) % photos.length,
+      );
+  }
+  useEffect(() => {
+    if (!menu) return;
+    function dismiss(e) {
+      if (!e.target.closest(".farm-bar")) toggle(false);
+    }
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+    };
+  }, [menu]);
   const item = products[product];
   return (
     <div className="landing" id="home">
       <div className="farm-bar wrap" role="banner">
-        <Logo />
+        <div onClick={() => toggle(false)}>
+          <Logo />
+        </div>
         <nav aria-label="Main" id="farm-nav" className={menu ? "shown" : ""}>
           {links.map(([id, label]) => (
             <a
@@ -129,7 +159,16 @@ export default function Landing() {
         </button>
       </div>
       <main>
-        <div className="hero">
+        <div
+          className="hero"
+          onTouchStart={(e) => {
+            start.current = e.touches.length === 1 ? e.touches[0] : null;
+          }}
+          onTouchCancel={() => {
+            start.current = null;
+          }}
+          onTouchEnd={swipe}
+        >
           <img
             className={"scene photo" + photo}
             src={"/farm/" + photos[photo][0] + ".webp"}

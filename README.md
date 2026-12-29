@@ -30,3 +30,5 @@ The root URL opens Kalinga Fresh Fish Farm. Use #dashboard for the existing Afri
 - [Pond work](https://www.instagram.com/p/DXZcBY7DCRW/)
 
 The call links use the phone number on the profile logo. Confirm current contact details and permission to publish the farm images before a public launch.
+
+Run `node mobile.test.mjs` with the same server and browser environment variables for touch checks in Chromium and WebKit. This covers the public site, dashboard entry and exit, and recording a feeding in portrait and landscape. Chromium also exercises a horizontal gallery swipe.

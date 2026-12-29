@@ -509,3 +509,120 @@
     gap: 5px;
   }
 }
+@media (max-width: 1050px) {
+  .landing .farm-bar {
+    width: 100%;
+    padding: 0 5%;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 8;
+    height: 68px;
+    box-shadow: 0 1px 0 #092d4214;
+  }
+  .farm-bar nav.shown {
+    top: 100%;
+    max-height: calc(100dvh - 68px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .farm-bar nav a,
+  .dashboard,
+  .farm-menu,
+  .landing footer a,
+  .social {
+    min-height: 44px;
+  }
+  .farm-menu {
+    width: 44px;
+    margin-right: -8px;
+    flex: none;
+  }
+  .landing section,
+  .landing footer {
+    scroll-margin-top: 68px;
+  }
+  .landing footer {
+    padding-bottom: calc(32px + env(safe-area-inset-bottom));
+  }
+  .landing footer .wrap {
+    gap: 12px;
+  }
+  .hero {
+    touch-action: pan-y pinch-zoom;
+  }
+}
+@media (max-width: 760px) {
+  .hero-inner {
+    padding-top: clamp(178px, min(60vw, 32svh), 338px);
+    padding-bottom: 84px;
+  }
+  .hero:after {
+    background: linear-gradient(
+      0deg,
+      #062d3e 34%,
+      #062d3ef2 46%,
+      #062d3e20 77%,
+      transparent
+    );
+  }
+  .hero .kicker {
+    color: white;
+    text-shadow: 0 1px 4px #062d3e;
+  }
+  .actions {
+    display: grid;
+    grid-template-columns: 1.17fr 1fr;
+  }
+  .actions a {
+    padding: 0 4px;
+  }
+  .controls {
+    bottom: 18px;
+  }
+  .controls button {
+    height: 44px;
+    width: 44px;
+  }
+  .services {
+    gap: 0;
+    padding: 12px 0;
+  }
+  .services a {
+    padding: 13px 0;
+    min-height: 68px;
+  }
+  .services a:nth-child(n + 3) {
+    border-top: 1px solid #dce6eb;
+  }
+  .options button {
+    min-height: 46px;
+  }
+  #products,
+  #farm {
+    padding-block: 32px;
+  }
+  .landing #products h3 {
+    margin-top: 6px;
+  }
+  .landing .block-pair .farm-btn {
+    width: 100%;
+  }
+  .landing .block-pair img {
+    aspect-ratio: 1.55;
+  }
+}
+@media (max-width: 360px) {
+  .actions a {
+    gap: 4px;
+  }
+  .hero p {
+    font-size: 14px;
+  }
+  .landing .farm-bar {
+    padding-inline: 4%;
+  }
+  .dashboard {
+    padding-inline: 8px;
+  }
+}
